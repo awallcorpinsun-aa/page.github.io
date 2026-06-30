@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT AWALL CORP IN SUN | ACISku</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --midnight: #0B0F19;
+            --slate-light: #1E293B;
+            --gold-light: #F3E5AB;
+            --gold: #D4AF37;
+            --gold-dark: #AA7C11;
+            --gold-gradient: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --white: #FFFFFF;
+            --bg-soft: #0F172A;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-muted: #94A3B8;
+            --accent-blue: #38BDF8;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+        }
+        
+        body { 
+            background-color: var(--midnight); 
+            color: #F1F5F9; 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            background: rgba(11, 15, 25, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section { 
+            padding: 160px 0 100px; 
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 10%; left: 50%;
+            transform: translateX(-50%);
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 28px;
+            color: var(--white);
+            letter-spacing: -1.5px;
+        }
+
+        .hero-section h1 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-section p {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 780px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .services-section { 
+            padding: 80px 0 120px; 
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            color: var(--white);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+        
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+            gap: 32px; 
+        }
+        
+        .service-card { 
+            background: var(--card-bg); 
+            border-radius: 28px; 
+            overflow: hidden; 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .card-icon-area {
+            padding: 45px 40px 20px;
+        }
+
+        .icon-wrapper {
+            width: 74px;
+            height: 74px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--gold);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+        }
+
+        .service-card:hover .icon-wrapper {
+            background: var(--gold-gradient);
+            color: var(--midnight);
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 25px var(--gold-glow);
+            border-color: transparent;
+        }
+        
+        .card-body { 
+            padding: 0 40px 45px; 
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card-body h3 {
+            margin-bottom: 14px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.3px;
+        }
+        
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
+
+        .btn-hint {
+            display: block; 
+            font-size: 0.75rem; 
+            margin-bottom: 10px; 
+            color: var(--accent-blue); 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+
+        .cta-section { 
+            padding: 40px 0 140px; 
+        }
+
+        .cta-wrapper {
+            background: linear-gradient(135deg, #111827 0%, #0F172A 100%);
+            padding: 90px 40px;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .cta-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 350px;
+            height: 350px;
+            background: rgba(214, 175, 55, 0.05);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .cta-wrapper h3 {
+            color: var(--white);
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-wrapper p {
+            color: #94A3B8;
+            font-size: 1.2rem;
+            margin-bottom: 45px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: 18px 36px; 
+            border-radius: 14px; 
+            font-weight: 700; 
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            justify-content: center;
+            border: none;
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-gold { 
+            background: var(--gold-gradient);
+            color: var(--midnight); 
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+        }
+        .btn-gold:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+            opacity: 0.95;
+        }
+
+        .btn-card-action {
+            width: 100%;
+            padding: 16px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+        
+        .btn-wa { 
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); 
+            color: var(--white); 
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.15); 
+        }
+        .btn-wa:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3); 
+        }
+
+        .btn-danger { 
+            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); 
+            color: var(--white); 
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.15); 
+        }
+        .btn-danger:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3); 
+        }
+
+        footer { 
+            background-color: #070A12; 
+            color: #64748B; 
+            padding: 90px 0 40px; 
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+            align-items: flex-start;
+            text-align: left;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h2 {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .footer-brand h2 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-info p {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: #94A3B8;
+            line-height: 1.6;
+        }
+        
+        .footer-info i {
+            margin-top: 4px;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .copyright-area {
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 35px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #475569;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 992px) {
+            .hero-section h1 { font-size: 3rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .footer-info { align-items: center; }
+            .footer-info p { justify-content: center; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { padding: 120px 0 70px; }
+            .hero-section h1 { font-size: 2.4rem; }
+            .hero-section p { font-size: 1.15rem; }
+            .services-grid { gap: 24px; }
+            .card-icon-area { padding: 35px 30px 15px; }
+            .card-body { padding: 0 30px 35px; }
+            .btn { width: 100%; }
+            .cta-wrapper { padding: 60px 24px; }
+            .cta-wrapper h3 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modern Clean Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">ACIS<span>ku</span></a>
+        </div>
+    </nav>
+
+    <!-- Hero / Profile Section -->
+    <header class="hero-section">
+        <div class="container">
+            <h1><span>Layanan Produk &<br>Jasa Digital Profesional</span></h1>
+            <p>Dapatkan solusi produk bermutu tinggi dan pengerjaan layanan digital terintegrasi dengan jaminan transaksi aman, cepat, dan transparan.</p>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Layanan Ekosistem Kami</h2>
+                <p>Kombinasi efisiensi teknologi dan komitmen pelayanan terbaik untuk Anda</p>
+            </div>
+            
+            <div class="services-grid">
+                
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div class="card-icon-area">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>Kualitas Terjamin</h3>
+                            <p>Kami menerapkan standarisasi mutu produk yang ketat sebagai jaminan kepuasan utama dalam setiap pengalaman berbelanja Anda.</p>
+                        </div>
+                        <div>
+                            <span class="btn-hint">Platform Belanja</span>
+                            <a href="https://berikhtiar.com/awallcorp.aaa" target="_blank" class="btn btn-gold btn-card-action"><i class="fas fa-shopping-bag"></i> Masuk Toko Online</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <div class="card-icon-area">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>Kemudahan Akses</h3>
+                            <p>Nikmati sistem integrasi transaksi digital terpadu yang dirancang khusus untuk keamanan, transparansi, dan kecepatan akses.</p>
+                        </div>
+                        <div>
+                            <span class="btn-hint">Solusi Tekno</span>
+                            <a href="https://acisku.olshopku.com" target="_blank" class="btn btn-gold btn-card-action" style="background: linear-gradient(135deg, var(--slate-light) 0%, #0F172A 100%); color: var(--white); border: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-laptop-code"></i> Lihat Jasa Digital</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div class="card-icon-area">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>Pelayanan Prima</h3>
+                            <p>Tim kami berdedikasi untuk memberikan respons cepat, solusi tepat, dan layanan profesional untuk menangani setiap kebutuhan Anda.</p>
+                        </div>
+                        <div>
+                            <span class="btn-hint">Kontak Langsung</span>
+                            <a href="https://wa.me/6283853321999" target="_blank" class="btn btn-wa btn-card-action"><i class="fab fa-whatsapp"></i> Hubungi via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-wrapper">
+                <h3>Mengenal Lebih Dekat Kami</h3>
+                <p>Temukan informasi legalitas resmi perusahaan, visi misi korporasi, serta portofolio pengerjaan digital secara komprehensif.</p>
+                <div class="action-buttons">
+                    <a href="https://awallcorpinsun-aa.github.io/compro.github.io/" target="_blank" class="btn btn-danger"><i class="fas fa-link"></i> Lihat Profil Perusahaan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>ACIS<span>ku</span></h2>
+                </div>
+                <div class="footer-info">
+                    <p>
+                        <i class="fas fa-envelope"></i> awallcorpinsun@gmail.com
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i> Jl. Kamurang 2 Kasturi - Kecamatan Kuningan - Kabupaten Kuningan - JAWA BARAT
+                    </p>
+                </div>
+            </div>
+            <div class="copyright-area">
+                ©2018 PT AWALL CORP IN SUN. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
